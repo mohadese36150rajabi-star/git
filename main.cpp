@@ -719,7 +719,7 @@ void gitStatus() {
         int workIndex = snapshotIndex(working, file.path);
 
         if (oldIndex == -1) {
-            staged.push_back(file.path + " (new file)");
+      staged.push_back("new file: " + file.path);
         }
         else if (file.content != previous[oldIndex].content) {
             staged.push_back(file.path + " (modified)");
@@ -859,7 +859,10 @@ void gitInit() {
             checkNoExtraArguments(ss);
             cd(name);
         }
-        else if (cmd == "git") {
+       else if (cmd == "echo") {
+    executeEcho(command);
+}
+else if (cmd == "git") {
     string subCommand;
 
     if (!(ss >> subCommand)) {
